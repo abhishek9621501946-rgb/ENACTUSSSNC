@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Enactus SSNC — Student Social Entrepreneurship</title>
+  <meta name="description" content="Enactus Swami Shraddhanand College — student projects, impact, events, gallery and team.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#0f766e;--accent-2:#06b6d4;--bg:#f7f9fb;--card:#ffffff;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:var(--bg);color:#0f172a;line-height:1.45}
+    header{background:linear-gradient(90deg,rgba(15,118,110,.08),rgba(6,182,212,.03));backdrop-filter:blur(2px);padding:18px 24px;position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(15,23,42,.03)}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .navlinks{display:flex;gap:18px;align-items:center}
+    .navlinks a{color:var(--muted);text-decoration:none;font-weight:600}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700}
+
+    /* Hero */
+    .hero{padding:48px 0 28px;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero h1{font-size:34px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px}
+
+    /* Cards */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(12,15,22,.04)}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0}
+    .project-card{background:linear-gradient(180deg,rgba(255,255,255,.95),var(--card));padding:18px;border-radius:12px;border:1px solid rgba(15,23,42,.04)}
+    .project-card h3{margin:0 0 8px}
+    .tag{display:inline-block;padding:6px 8px;border-radius:999px;font-size:12px;background:rgba(6,182,212,.08);color:var(--accent-2);font-weight:700}
+
+    /* Metrics */
+    .metrics{display:flex;gap:14px;margin:10px 0}
+    .metric{flex:1;background:var(--card);padding:18px;border-radius:12px;text-align:center}
+    .metric h4{margin:0 0 6px}
+    .metric p{font-size:20px;margin:0;color:var(--accent);font-weight:800}
+
+    /* Events and gallery */
+    .two-col{display:grid;grid-template-columns:1fr 420px;gap:18px}
+    .event{background:var(--card);padding:14px;border-radius:10px;margin-bottom:12px}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+
+    /* Team */
+    .team{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+    .member{background:var(--card);padding:12px;border-radius:10px;text-align:center}
+    .member img{width:78px;height:78px;border-radius:50%;object-fit:cover}
+
+    /* Contact */
+    footer{margin-top:30px;padding:28px 0 60px}
+    .footer-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(11,15,23,.06);font-size:14px}
+
+    /* Responsive */
+    @media (max-width:980px){.hero{grid-template-columns:1fr;}.two-col,.container{padding:0 16px}.projects{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:560px){.projects{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:1fr}.navlinks{display:none}}
+
+    /* admin modal */
+    .modal{position:fixed;inset:0;background:rgba(2,6,23,.5);display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;transition:all .18s}
+    .modal.open{visibility:visible;opacity:1}
+    .modal-card{background:#fff;padding:18px;border-radius:12px;max-width:420px;width:100%}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo">EN</div>
+          <div>
+            <div style="font-weight:800">Enactus SSNC</div>
+            <div style="font-size:12px;color:var(--muted)">Swami Shraddhanand College</div>
+          </div>
+        </div>
+        <div class="navlinks">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#events">Events</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#team">Team</a>
+          <a class="btn" id="open-admin">Admin Login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <div>
+        <h1>Student-led entrepreneurial action for social impact</h1>
+        <p>Enactus SSNC uses business and innovation to solve community problems — from sustainable livelihoods to waste management and women's empowerment.</p>
+        <div class="cta-row">
+          <a class="btn" href="#projects">Join a Project</a>
+          <a style="padding:10px 14px;border-radius:8px;border:1px solid rgba(15,23,42,.06);text-decoration:none;font-weight:700;color:var(--muted)" href="#events">See Events</a>
+        </div>
+
+        <div class="cards" style="margin-top:18px">
+          <div class="card">
+            <div class="small">Active Projects</div>
+            <div style="font-weight:800;font-size:20px;margin-top:6px">4</div>
+          </div>
+          <div class="card">
+            <div class="small">Volunteers</div>
+            <div style="font-weight:800;font-size:20px;margin-top:6px">120+</div>
+          </div>
+          <div class="card">
+            <div class="small">Lives Impacted</div>
+            <div style="font-weight:800;font-size:20px;margin-top:6px">3.2K+</div>
+          </div>
+        </div>
+      </div>
+
+      <aside style="background:linear-gradient(180deg,#fff,#f8fdff);padding:18px;border-radius:12px;border:1px solid rgba(6,182,212,.06);">
+        <h3 style="margin-top:0">Upcoming Orientation</h3>
+        <p class="small">Date: <strong>September 21, 2025</strong></p>
+        <p class="small">Venue: Seminar Hall, Swami Shraddhanand College</p>
+        <a class="btn" href="#events">Register</a>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px">
+        <div style="flex:1;background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 22px rgba(12,15,22,.04)">
+          <h2 style="margin-top:0">About Enactus SSNC</h2>
+          <p style="color:var(--muted)">We are the student Enactus chapter of Swami Shraddhanand College. Our mission is to create a better, sustainable future through entrepreneurial action. We design projects aligned with UN Sustainable Development Goals to create measurable impact in nearby communities.</p>
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <span class="tag">No Poverty</span>
+            <span class="tag">Gender Equality</span>
+            <span class="tag">Sustainable Cities</span>
+          </div>
+        </div>
+
+        <div style="width:420px">
+          <div style="background:var(--card);padding:12px;border-radius:12px">
+            <h3 style="margin:0 0 8px">Impact Snapshot</h3>
+            <div class="metrics">
+              <div class="metric"><h4>Hours</h4><p id="hours">0</p></div>
+              <div class="metric"><h4>Trainings</h4><p id="sessions">0</p></div>
+              <div class="metric"><h4>Beneficiaries</h4><p id="beneficiaries">0</p></div>
+            </div>
+            <small style="color:var(--muted)">Numbers updated monthly by the team.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 style="margin-top:28px">Projects</h2>
+      <div class="projects">
+        <article class="project-card">
+          <div class="tag">Astitva</div>
+          <h3>Astitva — Empowering Artisans</h3>
+          <p style="color:var(--muted);margin-bottom:10px">Skill development, market linkages and micro-entrepreneurship support for local artisans and women groups.</p>
+          <p style="font-size:13px"><strong>Impact:</strong> Trainings, product design, market access.</p>
+        </article>
+
+        <article class="project-card">
+          <div class="tag">Utpaadn</div>
+          <h3>Utpaadn — Waste to Worth</h3>
+          <p style="color:var(--muted);margin-bottom:10px">Plastic upcycling and community awareness to reduce single-use plastics.</p>
+          <p style="font-size:13px"><strong>Impact:</strong> Clean-up drives, recycling workshops.</p>
+        </article>
+
+        <article class="project-card">
+          <div class="tag">Noor</div>
+          <h3>Noor — Livelihoods with Light</h3>
+          <p style="color:var(--muted);margin-bottom:10px">Creating safe, income-generating products — e.g., eco-candles, solar lantern distribution pilots.</p>
+          <p style="font-size:13px"><strong>Impact:</strong> Job creation, small-business support.</p>
+        </article>
+
+        <article class="project-card">
+          <div class="tag">Devi</div>
+          <h3>Devi — Dignity and Hygiene</h3>
+          <p style="color:var(--muted);margin-bottom:10px">Affordable menstrual products and awareness sessions to improve menstrual hygiene management.</p>
+          <p style="font-size:13px"><strong>Impact:</strong> Distribution drives, awareness in schools.</p>
+        </article>
+      </div>
+    </section>
+
+    <section style="margin-top:28px">
+      <div class="two-col">
+        <div>
+          <h3 id="events">Events & News</h3>
+          <div class="event">
+            <h4>Orientation for New Members</h4>
+            <p class="small">21 September 2025 — Seminar Hall</p>
+            <p style="color:var(--muted);margin:8px 0">Introducing projects, roles, and volunteer opportunities. Hands-on workshops to kickstart the new batch.</p>
+          </div>
+
+          <div class="event">
+            <h4>Plastic-Upcycling Workshop</h4>
+            <p class="small">5 October 2025 — College Grounds</p>
+            <p style="color:var(--muted);margin:8px 0">Practical session showing how to convert plastic waste into saleable products.</p>
+          </div>
+        </div>
+
+        <aside>
+          <h3>Gallery</h3>
+          <div class="gallery" id="gallery">
+            <img src="https://picsum.photos/seed/1/600/400" alt="gallery-1">
+            <img src="https://picsum.photos/seed/2/600/400" alt="gallery-2">
+            <img src="https://picsum.photos/seed/3/600/400" alt="gallery-3">
+            <img src="https://picsum.photos/seed/4/600/400" alt="gallery-4">
+            <img src="https://picsum.photos/seed/5/600/400" alt="gallery-5">
+            <img src="https://picsum.photos/seed/6/600/400" alt="gallery-6">
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="team">
+      <h2 style="margin-top:28px">Team</h2>
+      <div class="team">
+        <div class="member"><img src="https://picsum.photos/seed/a/200" alt="member"><h4 style="margin:8px 0 2px">Priya Sharma</h4><div class="small">President</div></div>
+        <div class="member"><img src="https://picsum.photos/seed/b/200" alt="member"><h4 style="margin:8px 0 2px">Rahul Verma</h4><div class="small">Project Lead</div></div>
+        <div class="member"><img src="https://picsum.photos/seed/c/200" alt="member"><h4 style="margin:8px 0 2px">Anjali Gupta</h4><div class="small">Operations</div></div>
+        <div class="member"><img src="https://picsum.photos/seed/d/200" alt="member"><h4 style="margin:8px 0 2px">Siddharth Jain</h4><div class="small">Design & Outreach</div></div>
+      </div>
+    </section>
+
+    <section style="margin-top:28px">
+      <h2>Get Involved</h2>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:12px">
+        <form onsubmit="event.preventDefault();alert('Thanks — your message was sent to the team (mock).')">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <input required placeholder="Your name">
+            <input required placeholder="Email or phone">
+          </div>
+          <div style="margin-top:8px">
+            <input placeholder="Subject">
+          </div>
+          <div style="margin-top:8px">
+            <textarea rows="4" placeholder="Tell us how you'd like to help"></textarea>
+          </div>
+          <div style="margin-top:8px">
+            <button class="btn" type="submit">Send Message</button>
+          </div>
+        </form>
+
+        <aside style="background:var(--card);padding:12px;border-radius:12px">
+          <h4 style="margin-top:0">Contact</h4>
+          <p class="small">Swami Shraddhanand College<br>East Patel Nagar, New Delhi</p>
+          <p class="small">Email: <strong>enactus@ssnc.edu.in</strong></p>
+          <p class="small">Instagram: <strong>@enactus_ssnc</strong></p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="color:var(--muted)">© Enactus SSNC — Swami Shraddhanand College — 2025</div>
+        <div style="color:var(--muted)">Built as a student project demo</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin Modal (mock) -->
+  <div id="admin-modal" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-card">
+      <h3 style="margin-top:0">Admin Login (mock)</h3>
+      <form onsubmit="event.preventDefault();document.getElementById('admin-modal').classList.remove('open');alert('Mock admin login — no credentials stored.')">
+        <div style="margin-bottom:8px"><input placeholder="Username" required></div>
+        <div style="margin-bottom:8px"><input placeholder="Password" type="password" required></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" type="submit">Sign in</button><button type="button" onclick="document.getElementById('admin-modal').classList.remove('open')" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(11,15,23,.06);background:#fff">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Small UI scripts: counters, modal
+    document.getElementById('open-admin').addEventListener('click',()=>{
+      document.getElementById('admin-modal').classList.add('open');
+    });
+
+    // Animated metrics (mock data)
+    const metrics = {hours: 4820, sessions: 124, beneficiaries: 3200};
+    function animateCount(id,val,duration=900){
+      const el=document.getElementById(id);let start=0;const step=Math.ceil(val/(duration/24));
+      const t=setInterval(()=>{start+=step;if(start>=val){el.textContent=val;clearInterval(t)}else el.textContent=start},24);
+    }
+    animateCount('hours',metrics.hours);
+    animateCount('sessions',metrics.sessions);
+    animateCount('beneficiaries',metrics.beneficiaries);
+
+    // small accessibility: close modal on ESC
+    document.addEventListener('keydown',(e)=>{if(e.key==='Escape'){document.getElementById('admin-modal').classList.remove('open')}})
+  </script>
+</body>
+</html>
